@@ -2,13 +2,13 @@
 
 ### Cross-platform P2P Remote AI Model Secure Connection & Sharing Tool
 
-SUMA Remote AI Bridge is a high-performance, secure cross-platform P2P remote AI model connection and sharing solution. Utilizing Tailcat / TSnet (WireGuard) encrypted peer-to-peer tunnels, it enables hosts to run local AI models (such as Ollama, llama.cpp, vLLM, etc.) and allows client computers to directly invoke remote models via standard local HTTP endpoints (e.g., `http://127.0.0.1:18080/v1`) without complicated router port forwarding or public IP exposure. Developed by [LOCALSOFT Digital Studio](https://suma.tw).
+SUMA Remote AI Bridge is a high-performance, secure cross-platform P2P remote AI model connection and sharing solution. Utilizing WireGuard encrypted peer-to-peer tunnels, it enables hosts to run local AI models (such as Ollama, llama.cpp, vLLM, etc.) and allows client computers to directly invoke remote models via standard local HTTP endpoints (e.g., `http://127.0.0.1:18080/v1`) without complicated router port forwarding or public IP exposure. Developed by [LOCALSOFT Digital Studio](https://suma.tw).
 
 ---
 
 ## 📦 Download & Installation
 
-This project provides both a Windows Desktop edition (Tauri v2 + WebView2) and a Linux Server/Compute Node Headless CLI edition. You can download precompiled binaries from GitHub Releases or build from source.
+This project provides a **Windows** Desktop edition (Tauri v2 + WebView2), a **macOS** Desktop edition (`.dmg`, Apple Silicon `arm64` / Intel `amd64`), and a **Linux** Server/Compute Node Headless CLI edition. You can download precompiled binaries from GitHub Releases or build from source.
 
 ### 1. Download Precompiled Releases from GitHub
 
@@ -18,20 +18,24 @@ Visit the project's [GitHub Releases Page](https://github.com/marchfun1/SUMA-Rem
   - Download `SUMA-Remote-AI-Bridge-Setup-<version>.exe`.
   - Run the setup wizard. You can perform a full installation (with desktop shortcuts, start menu items, and automatic WebView2 Runtime detection).
   - The wizard also supports custom shortcuts for "Full Edition", "Client Connector Only", and "Host Server Only".
+- **macOS Desktop Edition (`.dmg`, macOS 11.0+)**:
+  - Download the `.dmg` matching your Mac architecture: **Apple Silicon (M1–M4)** → `arm64`; **Intel Mac** → `amd64`.
+  - Open the `.dmg` and drag **SUMA Remote AI Bridge** into your `Applications` folder (uses the built-in WebKit engine with no extra runtime needed).
+  - Because this Beta build is not notarized, if macOS shows a security warning on first launch, allow it in **System Settings → Privacy & Security** and grant protected folder permissions (Downloads / Desktop / Documents) if requested.
 - **Linux Server / Compute Node CLI Edition (Headless)**:
   - Download the archive matching your target CPU architecture from GitHub Releases: `SUMA-Remote-AI-Bridge_<version>_Beta-linux-amd64.tar.gz` or `SUMA-Remote-AI-Bridge_<version>_Beta-linux-arm64.tar.gz`.
-  - Or download directly in your Linux terminal using `wget` or `curl` (using `0.5.0.0 Beta` amd64 as an example):
+  - Or download directly in your Linux terminal using `wget` or `curl` (using `0.5.1.0 Beta` amd64 as an example):
     ```bash
     # Download with wget
-    wget "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0500/SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz"
+    wget "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0510/SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz"
 
     # Or download with curl
-    curl -L -O "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0500/SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz"
+    curl -L -O "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0510/SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz"
     ```
   - Extract the archive and install the binary with executable permissions:
     ```bash
-    tar -zxvf SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz
-    cd SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64
+    tar -zxvf SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz
+    cd SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64
     sudo install -m 755 suma-ai-bridge /usr/local/bin/suma-ai-bridge
     ```
 
@@ -40,7 +44,7 @@ Visit the project's [GitHub Releases Page](https://github.com/marchfun1/SUMA-Rem
 ## 🚀 Quick Start
 
 ### Mode A: Share Local AI Models (Host Server)
-1. **Windows Desktop**:
+1. **Windows / macOS Desktop**:
    - Launch SUMA Remote AI Bridge and go to the "**Share**" tab.
    - Verify your upstream AI model port (e.g., Ollama defaults to `11434`, vLLM defaults to `8000`).
    - Click "**Start Sharing**". The system generates a dedicated and secure **Connection Token**.
@@ -67,7 +71,7 @@ Visit the project's [GitHub Releases Page](https://github.com/marchfun1/SUMA-Rem
 ## 🌟 Key Features
 
 ### 🛡️ End-to-End Encryption & Security Protection
-- **Tailcat P2P Connectivity**: WireGuard-based encrypted tunnels prioritize direct UDP peer-to-peer transmission, with automatic fallback to DERP relays in symmetric NAT environments.
+- **WireGuard P2P Connectivity**: WireGuard-based encrypted tunnels prioritize direct UDP peer-to-peer transmission, with automatic fallback to DERP relays in symmetric NAT environments.
 - **Device Public Key Authorization**: Ed25519 public key fingerprint verification supporting whitelist authorization, pending approval queues, one-click approvals, and access revocations.
 - **Envelope Encrypted Secret Storage**: Combines OS-native keystores (Windows DPAPI, macOS Keychain, Linux Secret Service) with AES-256-GCM to ensure sensitive credentials are never stored in plaintext.
 - **Strict Boundary Isolation**: Local API binds strictly to Loopback (`127.0.0.1`) with origin checks, DNS rebinding mitigation, and 256-bit dynamic Session Tokens.
@@ -88,7 +92,7 @@ Visit the project's [GitHub Releases Page](https://github.com/marchfun1/SUMA-Rem
   5. **Diagnostics & Logs**: Channel connectivity tests, model API health checks, one-click "List Models" name discovery, and aggregated historical log export.
   6. **Settings**: Startup options, background tray execution, reconnect policies, update intervals, and language switching.
 - **Trilingual Localization (i18n)**: Native runtime switching between Traditional Chinese, Simplified Chinese, and English.
-- **System Tray Integration**: Minimize to tray on close, background watchdog protection, and quick tray menu actions.
+- **System Tray & Dock Integration**: Minimize to tray on close with background watchdog protection on Windows; restore hidden windows by clicking the Dock icon on macOS with a localized top menu bar.
 
 ---
 

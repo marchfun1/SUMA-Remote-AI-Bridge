@@ -2,13 +2,13 @@
 
 ### 跨平台 P2P 遠端 AI 模型安全連線與分享工具
 
-SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的跨平台 P2P 遠端 AI 模型連線與共享工具。透過 Tailcat / TSnet (WireGuard) 點對點加密通道技術，讓使用者在主機端執行本機 AI 模型（如 Ollama, llama.cpp, vLLM 等），並在客戶端電腦透過標準的本機 HTTP 埠號（如 `http://127.0.0.1:18080/v1`）直接調用遠端模型，無須繁瑣的路由器連接埠轉發或暴露公網 IP。由 [域創數位工作室 (LOCALSOFT Digital Studio)](https://suma.tw) 開發。
+SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的跨平台 P2P 遠端 AI 模型連線與共享工具。透過 WireGuard 點對點加密通道技術，讓使用者在主機端執行本機 AI 模型（如 Ollama, llama.cpp, vLLM 等），並在客戶端電腦透過標準的本機 HTTP 埠號（如 `http://127.0.0.1:18080/v1`）直接調用遠端模型，無須繁瑣的路由器連接埠轉發或暴露公網 IP。由 [域創數位工作室 (LOCALSOFT Digital Studio)](https://suma.tw) 開發。
 
 ---
 
 ## 📦 下載與安裝 (Download & Installation)
 
-本專案支援 Windows 桌面圖形版 (Tauri v2 + WebView2) 以及 Linux 伺服器/算力主機無頭 CLI 版。你可以直接由 GitHub Releases 下載編譯完成的安裝包，或自行從原始碼建置。
+本專案支援 **Windows** 桌面圖形版 (Tauri v2 + WebView2)、**macOS** 桌面圖形版（`.dmg`，支援 Apple Silicon `arm64` / Intel `amd64`）以及 **Linux** 伺服器/算力主機無頭 CLI 版。你可以直接由 GitHub Releases 下載編譯完成的安裝包，或自行從原始碼建置。
 
 ### 1. 從 GitHub Releases 下載預編譯版本
 
@@ -18,20 +18,24 @@ SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的�
   - 下載 `SUMA-Remote-AI-Bridge-Setup-<版本號>.exe`。
   - 執行安裝精靈，可選擇完整安裝（含桌面捷徑、開始功能表啟動項目、自動偵測 WebView2 Runtime）。
   - 安裝精靈亦提供「完整版」、「客戶端連線專用」、「主機端分享專用」之彈性模式捷徑建立。
+- **macOS 桌面版 (`.dmg`，macOS 11.0+)**：
+  - 依晶片架構下載對應 `.dmg` 安裝檔：**Apple Silicon (M1–M4)** 選擇 `arm64`；**Intel Mac** 選擇 `amd64`。
+  - 開啟 `.dmg` 後，將 **SUMA Remote AI Bridge** 拖曳至 `Applications` 資料夾即可使用（使用系統內建 WebKit，無需額外元件）。
+  - 若初次開啟時出現安全性提示（未經公證之 Beta 版），請於「系統設定 → 隱私權與安全性」允許開啟，並依提示授權受保護資料夾（下載項目 / 桌面 / 文件）。
 - **Linux 伺服器 / 運算節點 CLI 版 (Headless)**：
   - 前往 GitHub Releases 下載對應架構的壓縮檔：`SUMA-Remote-AI-Bridge_<版本號>_Beta-linux-amd64.tar.gz` 或 `SUMA-Remote-AI-Bridge_<版本號>_Beta-linux-arm64.tar.gz`。
-  - 亦可直接在 Linux 終端機中使用 `wget` 或 `curl` 指令下載（以 `0.5.0.0 Beta` amd64 為例）：
+  - 亦可直接在 Linux 終端機中使用 `wget` 或 `curl` 指令下載（以 `0.5.1.0 Beta` amd64 為例）：
     ```bash
     # 使用 wget 下載
-    wget "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0500/SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz"
+    wget "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0510/SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz"
 
     # 或使用 curl 下載
-    curl -L -O "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0500/SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz"
+    curl -L -O "https://github.com/marchfun1/SUMA-Remote-AI-Bridge/releases/download/0510/SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz"
     ```
   - 解壓縮至系統目錄並賦予執行權限：
     ```bash
-    tar -zxvf SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64.tar.gz
-    cd SUMA-Remote-AI-Bridge_0.5.0.0_Beta-linux-amd64
+    tar -zxvf SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64.tar.gz
+    cd SUMA-Remote-AI-Bridge_0.5.1.0_Beta-linux-amd64
     sudo install -m 755 suma-ai-bridge /usr/local/bin/suma-ai-bridge
     ```
 
@@ -40,7 +44,7 @@ SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的�
 ## 🚀 快速開始 (Quick Start)
 
 ### 模式 A：分享本機 AI 模型 (Host Server)
-1. **Windows 桌面版**：
+1. **Windows / macOS 桌面版**：
    - 啟動 SUMA Remote AI Bridge，前往「**分享模型 (Share)**」分頁。
    - 確認本機模型的上游連接埠（如 Ollama 預設為 `11434`，vLLM 預設為 `8000`）。
    - 點擊「啟動分享」，系統將自動產生一組專屬的安全**連線 Token**。
@@ -67,7 +71,7 @@ SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的�
 ## 🌟 核心特性 (Key Features)
 
 ### 🛡️ 安全加密傳輸與隱私保護
-- **Tailcat P2P 連線**：基於 WireGuard 核心的點對點加密通道，優先建立直接 UDP 直連；在對稱型 NAT 複雜網路環境下自動啟用 DERP 中繼備援。
+- **WireGuard P2P 連線**：基於 WireGuard 核心的點對點加密通道，優先建立直接 UDP 直連；在對稱型 NAT 複雜網路環境下自動啟用 DERP 中繼備援。
 - **裝置公鑰授權機制**：基於 Ed25519 裝置公鑰指紋的雙向信任審核，支援白名單授權、待審核（Pending）提示、一鍵核准與拒絕撤銷。
 - **信封加密機密保護**：結合作業系統原生安全庫（Windows DPAPI、macOS Keychain、Linux Secret Service）與 AES-256-GCM，本機敏感設定絕不以明文留存。
 - **邊界隔離與防護**：本機 API 嚴格繫結 Loopback 回環位址（`127.0.0.1`），具備嚴格的 Origin 白名單驗證與 256-bit 動態 Session Token 認證。
@@ -88,7 +92,7 @@ SUMA 遠端 AI 橋接器（SUMA Remote AI Bridge）是一套高效、安全的�
   5. **狀態診斷與日誌 (Diagnostics & Logs)**：通道連線檢測、模型 API 健康檢查、一鍵「列出模型」名稱清單、全歷來日誌聚合匯出。
   6. **系統設定 (Settings)**：開機啟動、背景常駐、斷線自動重試、更新頻率與語系切換。
 - **多語系 (i18n) 支援**：內建繁體中文 (Traditional Chinese)、簡體中文 (Simplified Chinese) 與英文 (English) 即時切換。
-- **系統匣 (System Tray) 支援**：關閉視窗常駐系統匣、背景靜默守護與快速托盤選單控制。
+- **系統匣與 Dock 整合**：Windows 支援關閉視窗常駐系統匣與背景靜默守護；macOS 支援點擊 Dock 圖示喚醒隱藏視窗，並提供繁中／簡中／英文在地化頂部功能表列。
 
 ---
 
